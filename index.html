@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mini Browser</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <form id="bar" autocomplete="off">
+    <button type="button" id="back" title="Back" aria-label="Back" disabled>&#8249;</button>
+    <button type="button" id="fwd" title="Forward" aria-label="Forward" disabled>&#8250;</button>
+    <button type="button" id="reload" title="Reload" aria-label="Reload">&#8635;</button>
+    <input id="url" type="text" inputmode="url" spellcheck="false" placeholder="Enter a site address" aria-label="Address">
+    <div id="progress"></div>
+  </form>
+  <iframe id="frame" title="Page" referrerpolicy="no-referrer"></iframe>
+  <script src="script.js"></script>
+</body>
+</html>
