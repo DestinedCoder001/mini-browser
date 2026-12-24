@@ -38,9 +38,13 @@ function syncButtons() {
   fwdBtn.disabled = idx >= hist.length - 1;
 }
 
+function remember(url) {
+  try { localStorage.setItem(LAST_URL_KEY, url); } catch { /* private mode */ }
+}
+
 function show(url) {
   input.value = url;
-  sessionStorage.setItem(LAST_URL_KEY, url);
+  remember(url);
   setBusy(true);
   frame.src = `/api/proxy?url=${encodeURIComponent(url)}`;
   syncButtons();
@@ -88,7 +92,7 @@ window.addEventListener("message", (event) => {
     if (typeof data.url === "string" && idx >= 0) {
       hist[idx] = data.url;
       input.value = data.url;
-      sessionStorage.setItem(LAST_URL_KEY, data.url);
+      remember(data.url);
     }
     setBusy(false);
   } else if (data.type === "nav" && typeof data.url === "string") {
@@ -106,6 +110,6 @@ window.addEventListener("keydown", (event) => {
 input.addEventListener("focus", () => input.select());
 input.addEventListener("input", () => input.setCustomValidity(""));
 
-const saved = sessionStorage.getItem(LAST_URL_KEY);
-if (saved) go(saved);
-else input.focus();
+const saved = localStorage.getItem(LAST_URL_KEY);
+if (saved) input.value = saved;
+input.focus();
